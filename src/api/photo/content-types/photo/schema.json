@@ -1,0 +1,21 @@
+{
+  "collectionName": "photos",
+  "info": {
+    "singularName": "photo",
+    "pluralName": "photos",
+    "displayName": "Photo"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "photo_reference": { "type": "string" },
+    "attribution": { "type": "text" },
+    "place": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::place.place",
+      "inversedBy": "photos"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "collectionName": "places",
+  "info": {
+    "singularName": "place",
+    "pluralName": "places",
+    "displayName": "Place"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "slug": { "type": "uid", "targetField": "name" },
+    "place_id": { "type": "string", "unique": true },
+    "province": { "type": "string" },
+    "region": { "type": "string" },
+    "rating": { "type": "decimal" },
+    "total_reviews": { "type": "integer" },
+    "description": { "type": "richtext" },
+    "directions": { "type": "richtext" },
+    "booking": { "type": "string" },
+    "photos": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::photo.photo",
+      "mappedBy": "place"
+    },
+    "reviews": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::review.review",
+      "mappedBy": "place"
+    }
+  }
+}

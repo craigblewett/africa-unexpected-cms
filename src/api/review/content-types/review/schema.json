@@ -1,0 +1,24 @@
+{
+  "collectionName": "reviews",
+  "info": {
+    "singularName": "review",
+    "pluralName": "reviews",
+    "displayName": "Review"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "author_name": { "type": "string" },
+    "author_photo_url": { "type": "string" },
+    "rating": { "type": "integer" },
+    "text": { "type": "text" },
+    "review_time": { "type": "string" },
+    "place": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::place.place",
+      "inversedBy": "reviews"
+    }
+  }
+}
